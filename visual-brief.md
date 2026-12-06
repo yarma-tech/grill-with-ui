@@ -54,8 +54,12 @@ controls; the clicks, toggles, and states the design has; plausible fake data fo
   fidelity is the goal: someone who uses the app should not be able to tell from the frame
   that it is a prototype. If the app loads a web font, use its nearest system fallback and
   say so in the header comment so the prototype stays usable offline.
-- **A new UI** with nothing to match: the fidelity of a good wireframe. Neutral palette,
-  clear hierarchy, no decoration the design did not decide.
+- **A new UI** with nothing to match: the fidelity of a good wireframe, styled like
+  shadcn/ui's default zinc theme: white background, near-black text (`#09090b`), zinc greys
+  for secondary text and borders (`#71717a`, `#e4e4e7`), black primary buttons, 6px radius on
+  controls and 8-10px on cards, thin 1px borders, at most a faint shadow, one sans-serif
+  system font stack (Geist, Inter, then system). No colour except where meaning needs it
+  (errors, status). No decoration the design did not decide.
 
 **Diagram** (kind = diagram): inline SVG, or HTML boxes with an SVG arrow layer, with a
 legend; architecture, data flow, sequence, or state, whichever fits the topic. Label the

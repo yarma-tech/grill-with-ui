@@ -198,8 +198,8 @@ try {
   // deps link navigation + answered card + reopen
   await page.locator(".crumb a[data-go='q1']").click();
   check("deps link navigates to q1", (await page.locator(".item.selected .id").textContent()) === "Q1");
-  check("chosen option is filled green with a circle check on the right, no Answered line", await page.locator(".opt.chosen").count() === 1 && (await page.locator(".opt.chosen .k").textContent()) === "B" && await page.locator(".opt.chosen .check svg circle").isVisible() && await page.locator(".opt.rec .check").isHidden() && await page.locator(".answered-line").count() === 0);
-  check("chosen option background is the green fill", (await page.locator(".opt.chosen").evaluate((el) => getComputedStyle(el).backgroundColor)) === "rgb(227, 238, 229)");
+  check("chosen option is filled neutral with a circle check on the right, no Answered line", await page.locator(".opt.chosen").count() === 1 && (await page.locator(".opt.chosen .k").textContent()) === "B" && await page.locator(".opt.chosen .check svg circle").isVisible() && await page.locator(".opt.rec .check").isHidden() && await page.locator(".answered-line").count() === 0);
+  check("chosen option background is the neutral fill", (await page.locator(".opt.chosen").evaluate((el) => getComputedStyle(el).backgroundColor)) === "rgb(244, 244, 245)");
   check("answered card dims everything but the chosen box", await page.locator(".card.picked").count() === 1 && Number(await page.locator(".opt.rec").evaluate((el) => getComputedStyle(el).opacity)) < 0.6 && (await page.locator(".opt.chosen").evaluate((el) => getComputedStyle(el).opacity)) === "1");
   check("sidebar shows a circle check for answered questions", await page.locator(".item", { hasText: "Q1" }).locator(".mark.answered svg circle").count() === 1 && await page.locator(".item", { hasText: "Q3" }).locator(".mark svg").count() === 0);
   check("q1 thread has 2 messages", await page.locator("aside .msg").count() === 2);
@@ -327,9 +327,9 @@ try {
   await page.locator(".item", { hasText: "Q3" }).click();
   check("pros/cons table renders in the discussion panel, one row per option", await page.locator("aside table.procon tbody tr").count() === 3 && (await page.locator("aside table.procon").textContent()).includes("Balanced") && (await page.locator("aside table.procon td.k.rec").textContent()) === "B");
   check("explore button offers to explore again once a table exists (exploring state cleared by handled)", (await page.locator("#explore").textContent()) === "Explore again" && await page.locator("#explore").isEnabled());
-  check("Recommended tag turns green on the chosen box", (await page.locator(".opt.chosen.rec .tag").evaluate((el) => getComputedStyle(el).color)) === "rgb(61, 107, 74)");
+  check("Recommended tag turns near-black on the chosen box", (await page.locator(".opt.chosen.rec .tag").evaluate((el) => getComputedStyle(el).color)) === "rgb(24, 24, 27)");
   await page.locator(".item", { hasText: "Q4" }).click();
-  check("free-text answer shows as a green chosen box with a check", await page.locator(".opt.chosen.text-answer").count() === 1 && (await page.locator(".opt.chosen.text-answer").textContent()).includes("Short and sweet") && await page.locator(".opt.chosen.text-answer .check").isVisible());
+  check("free-text answer shows as a neutral chosen box with a check", await page.locator(".opt.chosen.text-answer").count() === 1 && (await page.locator(".opt.chosen.text-answer").textContent()).includes("Short and sweet") && await page.locator(".opt.chosen.text-answer .check").isVisible());
 
   // visualize: immediate event; the agent acknowledges at once and draws in the background, so grilling continues
   await page.locator("#visualize").click();
@@ -420,10 +420,10 @@ try {
   await page.locator("#thread-in").fill("final note"); await page.locator("#stage-thread").click();
   await page.locator("#finish").click();
   check("inline confirm shown", await page.locator("#finish-yes").count() === 1);
-  check("confirm keeps the green but stops blinking", await page.locator("#finish-yes.ready").count() === 1
+  check("confirm keeps the neutral fill but stops blinking", await page.locator("#finish-yes.ready").count() === 1
     && (await page.locator("#finish-yes").evaluate((el) => getComputedStyle(el).animationName)) === "none");
   cr = await readable(["#finish-yes", "color"], ["#finish-yes", "backgroundColor"], 4.5);
-  check("theme: the green confirm is readable in both themes", cr.ok, cr.extra);
+  check("theme: the neutral confirm is readable in both themes", cr.ok, cr.extra);
   await page.locator("#finish-no").click();
   check("cancel keeps the finish button", await page.locator("#finish").count() === 1 && await page.locator("#finish-yes").count() === 0);
   await page.locator("#finish").click(); await page.locator("#finish-yes").click();
@@ -614,7 +614,7 @@ try {
     && await page.locator('.item[data-q="q9"] .sword.lvc-careful').count() === 1 && await page.locator('.item[data-q="q10"] .sword.lvc-yours').count() === 1
     && await page.locator('.item[data-q="q8"] .sword, .item[data-q="q7"] .sword, .item[data-q="q11"] .sword').count() === 0);
   check("levels: the sidebar row's tooltip names the level and its reason", (await page.locator('.item[data-q="q9"]').getAttribute("title")) === "Decide carefully · high stakes, close call");
-  check("levels: the two sidebar words are coloured apart (red, purple)", (await page.locator('.item[data-q="q9"] .sword').evaluate((el) => getComputedStyle(el).color)) !== (await page.locator('.item[data-q="q10"] .sword').evaluate((el) => getComputedStyle(el).color)));
+  check("levels: the two sidebar words are coloured apart (red, neutral)", (await page.locator('.item[data-q="q9"] .sword').evaluate((el) => getComputedStyle(el).color)) !== (await page.locator('.item[data-q="q10"] .sword').evaluate((el) => getComputedStyle(el).color)));
   check("levels: the Levels button shows once a question has a level", await page.locator("#levels-toggle").isVisible() && !(await page.locator("#levels").isVisible()));
   await page.locator("#levels-toggle").click();
   const lvText = await page.locator("#levels").textContent();
@@ -644,7 +644,7 @@ try {
   check("levels: an unlevelled question has no pill", await page.locator(".imp").count() === 0);
 
   await page.locator('.item[data-q="q10"]').click();
-  check("your call: purple pill, My lean instead of Recommended, Leaning in the why", await page.locator(".imp.yours").count() === 1 && await page.locator(".opt.rec").count() === 0
+  check("your call: neutral pill, My lean instead of Recommended, Leaning in the why", await page.locator(".imp.yours").count() === 1 && await page.locator(".opt.rec").count() === 0
     && (await page.locator(".opt.lean .tag").textContent()) === "My lean" && (await page.locator('.opt.lean').getAttribute("data-opt")) === "B" && (await page.locator(".why b").textContent()) === "Leaning B.");
   check("your call: no rating chips, even when the state carries ratings", await page.locator(".chips").count() === 0);
   await capture("levels-yours-light.png");
@@ -669,10 +669,10 @@ try {
   check("dark mode: every new colour is a light-dark() variable", vars.length === 0, vars.join(", "));
   await page.locator('.item[data-q="q9"]').click();
   const accDark = await colorIn("dark", ".opt.rec", "borderTopColor"), accLight = await colorIn("light", ".opt.rec", "borderTopColor");
-  check("dark mode: the highlight colour is the neutral off-white; light mode keeps the terracotta", accDark === "rgb(217, 209, 195)" && accLight === "rgb(154, 58, 38)", `${accDark} / ${accLight}`);
+  check("dark mode: the highlight colour is the neutral off-white; light mode uses near-black", accDark === "rgb(250, 250, 250)" && accLight === "rgb(24, 24, 27)", `${accDark} / ${accLight}`);
   const carDark = await colorIn("dark", ".imp.careful", "color"), carLight = await colorIn("light", ".imp.careful", "color");
-  check("dark mode: Decide carefully keeps its own red", carDark === "rgb(224, 120, 92)" && carLight === "rgb(154, 58, 38)", `${carDark} / ${carLight}`);
-  check("dark mode: chip tints switch to the dark pairs", (await colorIn("dark", ".chip.g", "backgroundColor")) === "rgb(31, 43, 34)" && (await colorIn("light", ".chip.g", "backgroundColor")) === "rgb(227, 238, 229)");
+  check("dark mode: Decide carefully keeps its own red", carDark === "rgb(248, 113, 113)" && carLight === "rgb(185, 28, 28)", `${carDark} / ${carLight}`);
+  check("dark mode: chip tints switch to the dark pairs", (await colorIn("dark", ".chip.g", "backgroundColor")) === "rgb(5, 46, 22)" && (await colorIn("light", ".chip.g", "backgroundColor")) === "rgb(240, 253, 244)");
   for (const [sel, name] of [[".chip.g", "good"], [".chip.x", "mixed"], [".chip.p", "poor"]]) {
     cr = await readable([sel, "color"], [sel, "backgroundColor"], 4.5);
     check(`dark mode: ${name} text is readable in both themes`, cr.ok, cr.extra);
