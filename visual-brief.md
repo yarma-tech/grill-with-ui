@@ -56,8 +56,9 @@ controls; the clicks, toggles, and states the design has; plausible fake data fo
   say so in the header comment so the prototype stays usable offline.
 - **A new UI** with nothing to match: the fidelity of a good wireframe, styled like
   shadcn/ui's default zinc theme: white background, near-black text (`#09090b`), zinc greys
-  for secondary text and borders (`#71717a`, `#e4e4e7`), black primary buttons, 6px radius on
-  controls and 8-10px on cards, thin 1px borders, at most a faint shadow, one sans-serif
+  for secondary text and borders (`#71717a`, `#e4e4e7`), black primary buttons, square
+  corners everywhere (border-radius 0), compact density: 13-14px body text,
+  tight padding, small controls, thin 1px borders, at most a faint shadow, one sans-serif
   system font stack (Geist, Inter, then system). No colour except where meaning needs it
   (errors, status). No decoration the design did not decide.
 

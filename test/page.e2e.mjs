@@ -248,7 +248,8 @@ try {
 
   await page.locator(".item", { hasText: "Q4" }).click();
   const beforeReply = await scrollPos();
-  s0.questions[3].thread = [{ who: "agent", text: Array.from({ length: 40 }, (_, i) => `Line ${i + 1} of a reply taller than the panel it lands in.`).join("\n"), at: now }];
+  // Keep the reply taller than the panel with compact 13px body text.
+  s0.questions[3].thread = [{ who: "agent", text: Array.from({ length: 60 }, (_, i) => `Line ${i + 1} of a reply taller than the panel it lands in.`).join("\n"), at: now }];
   writeState(s0);
   await page.waitForFunction(() => document.querySelectorAll("aside .msgs .msg").length === 1, null, { timeout: 5000 });
   const replyPos = await scrollPos();
